@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.next/
+out/
+data/
+.env*.local
+eval/results/

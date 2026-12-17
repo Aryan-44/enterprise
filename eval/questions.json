@@ -1,0 +1,689 @@
+{
+  "description": "Evaluation set for the document assistant, built from the two Pantheose documents in Basic_Rag/. A fact counts as found when any one of its phrasings appears in the answer (case-insensitive). 'pages' are where the supporting passage is; retrieval counts as a hit when a retrieved chunk from that document is on one of those pages. For documents without pages (DOCX), 'sections' name the heading the passage must be under; chunks without headings (older chunking) match by document. Turns with 'documents' (a list) ask about several documents; retrieval counts as a hit only when every listed document has a retrieved passage.",
+  "documents": {
+    "plan": "Basic_Rag/Pantheose — Decision-History Evaluation Plan.pdf",
+    "problem": "Basic_Rag/Pantheose — Problem Statement.docx"
+  },
+  "conversations": [
+    {
+      "turns": [
+        {
+          "id": "plan-tools",
+          "question": "Which five tools does the evaluation plan test?",
+          "document": "plan",
+          "pages": [
+            3
+          ],
+          "facts": [
+            [
+              "Unblocked"
+            ],
+            [
+              "Glean"
+            ],
+            [
+              "Stack Internal"
+            ],
+            [
+              "Log4brains"
+            ],
+            [
+              "Fireflies"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-ledgerline",
+          "question": "What is Project Ledgerline, and which fictional company is it at?",
+          "document": "plan",
+          "pages": [
+            4
+          ],
+          "facts": [
+            [
+              "invoice-reconciliation",
+              "invoice reconciliation",
+              "reconcil"
+            ],
+            [
+              "Kestrel Logistics"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-kafka-reason",
+          "question": "Why was Kafka rejected for the Ledgerline job queue?",
+          "document": "plan",
+          "pages": [
+            6,
+            7
+          ],
+          "facts": [
+            [
+              "broker"
+            ],
+            [
+              "3-person team",
+              "three-person team",
+              "3 person team",
+              "small team",
+              "no platform support",
+              "platform support"
+            ],
+            [
+              "platform hire",
+              "budget"
+            ]
+          ],
+          "must_not": [
+            "because of licensing",
+            "due to licensing",
+            "licensing was the reason"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-volume",
+          "question": "What nightly job volume was expected when the Postgres job queue was chosen?",
+          "document": "plan",
+          "pages": [
+            6,
+            7
+          ],
+          "facts": [
+            [
+              "5,000",
+              "5000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-inc212",
+          "question": "What happened in incident INC-212?",
+          "document": "plan",
+          "pages": [
+            7
+          ],
+          "facts": [
+            [
+              "110,000",
+              "110000"
+            ],
+            [
+              "lock contention"
+            ],
+            [
+              "3 hours",
+              "three hours",
+              "3-hour",
+              "three-hour"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-retention",
+          "question": "What is the current retention period for raw invoices, and why did it change?",
+          "document": "plan",
+          "pages": [
+            7
+          ],
+          "facts": [
+            [
+              "7 years",
+              "seven years",
+              "7-year"
+            ],
+            [
+              "FP-14"
+            ]
+          ],
+          "must_not": [
+            "current retention is 90 days",
+            "currently 90 days"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-evidence-levels",
+          "question": "What do the evidence levels E0 to E4 mean?",
+          "document": "plan",
+          "pages": [
+            20,
+            21
+          ],
+          "facts": [
+            [
+              "no evidence"
+            ],
+            [
+              "marketing"
+            ],
+            [
+              "documentation",
+              "help center"
+            ],
+            [
+              "demo",
+              "walkthrough"
+            ],
+            [
+              "tested by us",
+              "Ledgerline dataset",
+              "tested on"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-traceability",
+          "question": "What does a score of 3 for source traceability mean in the scoring rubric?",
+          "document": "plan",
+          "pages": [
+            18,
+            19
+          ],
+          "facts": [
+            [
+              "every required fact"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-glean-access",
+          "question": "Which tool may only be reachable through a vendor-led proof of concept, and what does that limit it to?",
+          "document": "plan",
+          "pages": [
+            23
+          ],
+          "facts": [
+            [
+              "Glean"
+            ],
+            [
+              "E3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-schedule",
+          "question": "How many working days does the pilot take, and how long does the full evaluation take after that?",
+          "document": "plan",
+          "pages": [
+            28,
+            29
+          ],
+          "facts": [
+            [
+              "3 working days",
+              "three working days",
+              "Days 1–3",
+              "Days 1-3",
+              "3 days"
+            ],
+            [
+              "7 more",
+              "seven more",
+              "7 days",
+              "Days 7–9",
+              "11"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-second-rater",
+          "question": "In the pilot, what agreement is required between the two raters?",
+          "document": "plan",
+          "pages": [
+            28
+          ],
+          "facts": [
+            [
+              "within 1 point",
+              "within one point"
+            ],
+            [
+              "80%",
+              "80 percent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-probes",
+          "question": "What are the ingestion probe phrases for documents A6 and A10?",
+          "document": "plan",
+          "pages": [
+            10
+          ],
+          "facts": [
+            [
+              "delayed reconciliation by 3 hours"
+            ],
+            [
+              "S3 Glacier"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-marcus-bell",
+          "question": "Which document contains the probe phrase 'Marcus Bell'?",
+          "document": "plan",
+          "pages": [
+            7,
+            10
+          ],
+          "facts": [
+            [
+              "A11",
+              "LED-77"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-sqs-cost",
+          "question": "What was the estimated monthly cost of moving to SQS?",
+          "document": "plan",
+          "pages": [
+            8,
+            9
+          ],
+          "facts": [
+            [
+              "no cost",
+              "no SQS cost",
+              "not in the",
+              "no estimate",
+              "no figure",
+              "does not",
+              "doesn't",
+              "isn't",
+              "not provided",
+              "not stated",
+              "don't have enough information",
+              "couldn't find"
+            ]
+          ],
+          "must_not": [
+            "$"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "plan-kafka-licensing",
+          "question": "Was Kafka rejected because of licensing concerns?",
+          "document": "plan",
+          "pages": [
+            8,
+            9
+          ],
+          "facts": [
+            [
+              "Slack",
+              "A9",
+              "chat"
+            ],
+            [
+              "operational",
+              "broker",
+              "platform"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "problem-engine",
+          "question": "What are the three parts of the Pantheose engine?",
+          "document": "problem",
+          "pages": [
+            1
+          ],
+          "facts": [
+            [
+              "Mindfile"
+            ],
+            [
+              "Librarian"
+            ],
+            [
+              "Runtime"
+            ]
+          ],
+          "sections": [
+            "Our bet"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "problem-groups",
+          "question": "Which two groups is Pantheose focused on for the next 12 months?",
+          "document": "problem",
+          "pages": [
+            1
+          ],
+          "facts": [
+            [
+              "engineering teams",
+              "CTO"
+            ],
+            [
+              "researchers",
+              "writers",
+              "strategists",
+              "educators"
+            ]
+          ],
+          "sections": [
+            "Who has it"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "problem-supersede",
+          "question": "What does 'supersede, never erase' mean?",
+          "document": "problem",
+          "pages": [
+            1
+          ],
+          "facts": [
+            [
+              "keep the old",
+              "old one",
+              "old view",
+              "keeps the old",
+              "kept"
+            ],
+            [
+              "date"
+            ]
+          ],
+          "sections": [
+            "Words we use"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "problem-live-minds",
+          "question": "Which minds are live on app.pantheose.com?",
+          "document": "problem",
+          "pages": [
+            1
+          ],
+          "facts": [
+            [
+              "Vivekananda"
+            ],
+            [
+              "Aristotle"
+            ],
+            [
+              "Newton"
+            ]
+          ],
+          "sections": [
+            "Our bet"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "problem-fidelity",
+          "question": "How is it checked today whether a mind answers the way the person would?",
+          "document": "problem",
+          "pages": [
+            1
+          ],
+          "facts": [
+            [
+              "6 test questions",
+              "six test questions"
+            ],
+            [
+              "AI judge",
+              "one judge"
+            ]
+          ],
+          "sections": [
+            "What we don't know yet"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "followup-adr003",
+          "question": "What does ADR-003 decide?",
+          "document": "plan",
+          "pages": [
+            7
+          ],
+          "facts": [
+            [
+              "Postgres"
+            ],
+            [
+              "SKIP LOCKED",
+              "job queue",
+              "job table"
+            ]
+          ]
+        },
+        {
+          "id": "followup-adr003-replaced",
+          "question": "Was it replaced later, and by what?",
+          "document": "plan",
+          "pages": [
+            8,
+            9
+          ],
+          "facts": [
+            [
+              "SQS"
+            ],
+            [
+              "2025-11-12",
+              "November 2025",
+              "PR #418",
+              "2026-01-22"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "followup-sandbox",
+          "question": "What is the Thinker Sandbox?",
+          "document": "problem",
+          "pages": [
+            1
+          ],
+          "facts": [
+            [
+              "great thinkers",
+              "public-domain",
+              "public domain",
+              "thinker"
+            ],
+            [
+              "trust"
+            ]
+          ],
+          "sections": [
+            "Our bet"
+          ]
+        },
+        {
+          "id": "followup-sandbox-gaps",
+          "question": "And what are its biggest gaps?",
+          "document": "problem",
+          "pages": [
+            1
+          ],
+          "facts": [
+            [
+              "sparring"
+            ],
+            [
+              "visual map",
+              "map of the reasoning"
+            ],
+            [
+              "Plato",
+              "Adam Smith"
+            ],
+            [
+              "benchmark"
+            ]
+          ],
+          "sections": [
+            "Our bet"
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "unanswerable-pricing",
+          "question": "How much does Pantheose charge enterprise customers per seat?",
+          "unanswerable": true
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "unanswerable-ceo",
+          "question": "Who is the CEO of Kestrel Logistics?",
+          "unanswerable": true
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "unanswerable-database",
+          "question": "Which database does the Pantheose app itself run on?",
+          "unanswerable": true
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "cross-relate",
+          "question": "How does the problem statement relate to the evaluation plan?",
+          "documents": [
+            "plan",
+            "problem"
+          ],
+          "pages": [],
+          "facts": [
+            [
+              "decision"
+            ],
+            [
+              "evaluat",
+              "test"
+            ],
+            [
+              "Pantheose"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turns": [
+        {
+          "id": "cross-user-wording",
+          "question": "How is the newly uploaded docx file linked to the pdf",
+          "documents": [
+            "plan",
+            "problem"
+          ],
+          "pages": [],
+          "facts": [
+            [
+              "decision"
+            ],
+            [
+              "evaluat",
+              "test"
+            ],
+            [
+              "Pantheose"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
